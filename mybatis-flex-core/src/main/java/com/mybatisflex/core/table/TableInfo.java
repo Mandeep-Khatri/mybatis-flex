@@ -116,7 +116,7 @@ public class TableInfo {
     private List<IdInfo> primaryKeyList;
     // 主键字段
     private String[] primaryColumns = new String[0];
-    private final Map<String, QueryColumn> columnQueryMapping = new HashMap<>();
+    private final Map<String, QueryColumn> columnQueryMapping = new LinkedHashMap<>();
     // 在插入数据的时候，支持主动插入的主键字段，自增字段不需要主动插入
     // 但通过自定义生成器生成 或者 Sequence 在 before 生成的时候，是需要主动插入数据的
     private String[] insertPrimaryKeys;

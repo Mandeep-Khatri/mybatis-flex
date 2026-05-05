@@ -416,7 +416,7 @@ public class CommonsDialectImpl implements IDialect {
             IntStream.range(0, selectColumns.size())
                 .boxed()
                 // 生成 索引-字段值 对应关系
-                .collect(Collectors.toMap(Function.identity(), selectColumns::get))
+                .collect(Collectors.toMap(Function.identity(), selectColumns::get, (a, b) -> a, LinkedHashMap::new))
                 .entrySet()
                 .stream()
                 // 需要处理别名的情况
