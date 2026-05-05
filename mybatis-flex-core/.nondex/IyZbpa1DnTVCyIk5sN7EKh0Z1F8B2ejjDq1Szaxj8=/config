@@ -1,0 +1,11 @@
+nondexFilter=.*
+nondexMode=FULL
+nondexSeed=974622
+nondexStart=72
+nondexEnd=107
+nondexPrintstack=false
+nondexDir=/Users/mandeeppaudel/mybatis-flex/mybatis-flex-core/.nondex
+nondexJarDir=/Users/mandeeppaudel/mybatis-flex/mybatis-flex-core/.nondex
+nondexExecid=IyZbpa1DnTVCyIk5sN7EKh0Z1F8B2ejjDq1Szaxj8=
+nondexLogging=CONFIG
+test=com.mybatisflex.coretest.AuthTest#test

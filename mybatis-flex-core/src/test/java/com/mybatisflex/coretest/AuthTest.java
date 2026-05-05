@@ -77,7 +77,7 @@ public class AuthTest {
             .equals(dialect.forSelectOneById(PROJECT.getSchema(), PROJECT.getName(), new String[]{PROJECT.ID.getName()}, new Object[]{1L}));
         QueryWrapper queryWrapper = QueryWrapper.create(new Project()).where(PROJECT.ID.eq(1));
         // 7.query查询
-        assert "SELECT `id`, `name`, `insert_user_id`, `is_delete` FROM `tb_project` WHERE `id` = ? AND `insert_user_id` = ?"
+        assert "SELECT `id`, `insert_user_id`, `is_delete`, `name` FROM `tb_project` WHERE `id` = ? AND `insert_user_id` = ?"
             .equals(dialect.forSelectByQuery(queryWrapper));
         // 8.删除
         assert "UPDATE `tb_project` SET `is_delete` = 1 WHERE `id` = ?  AND `is_delete` = 0 AND `insert_user_id` = 1"
@@ -104,7 +104,7 @@ public class AuthTest {
         // 14.查询
         String forSelectEntityListByIds = dialect.forSelectEntityListByIds(TableInfoFactory.ofEntityClass(Project.class), new String[]{PROJECT.ID.getName()});
         System.out.println(forSelectEntityListByIds);
-        assert "SELECT `id`, `name`, `insert_user_id`, `is_delete` FROM `tb_project` WHERE (`id` IN (?)) AND `is_delete` = 0 AND `insert_user_id` = 1"
+        assert "SELECT `id`, `insert_user_id`, `is_delete`, `name` FROM `tb_project` WHERE (`id` IN (?)) AND `is_delete` = 0 AND `insert_user_id` = 1"
             .equals(forSelectEntityListByIds);
     }
 

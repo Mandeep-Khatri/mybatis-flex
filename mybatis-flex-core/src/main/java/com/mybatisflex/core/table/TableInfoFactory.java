@@ -72,6 +72,7 @@ import java.time.ZonedDateTime;
 import java.time.chrono.JapaneseDate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
@@ -612,6 +613,7 @@ public class TableInfoFactory {
     private static void doGetFields(Class<?> entityClass, List<Field> fields) {
         ClassUtil.applyAllClass(entityClass, currentClass -> {
             Field[] declaredFields = currentClass.getDeclaredFields();
+            Arrays.sort(declaredFields, Comparator.comparing(Field::getName));
             for (Field declaredField : declaredFields) {
                 int modifiers = declaredField.getModifiers();
                 if (!Modifier.isStatic(modifiers)
